@@ -1,0 +1,68 @@
+# CB-Mamba Configuration for SCB-Dataset
+# Reference: Section IV in the paper
+
+# Model
+model:
+  name: CB-Mamba
+  base_channels: 48
+  d_state: 16
+  reg_max: 16
+
+# Dataset
+dataset:
+  name: SCB-Dataset
+  root: datasets/SCB-Dataset
+  train_images: images/train
+  train_labels: labels/train
+  val_images: images/val
+  val_labels: labels/val
+  num_classes: 6
+  class_names:
+    - stand
+    - blackBoard
+    - screen
+    - teacher
+    - answer
+    - guide
+
+# Training
+train:
+  epochs: 300
+  batch_size: 16
+  img_size: 640
+  optimizer: SGD
+  lr: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  scheduler: cosine
+  warmup_epochs: 3
+  warmup_lr: 0.001
+
+# Loss (CAWL)
+loss:
+  lambda_box: 7.5
+  lambda_cls: 0.5
+  lambda_dfl: 1.5
+  gamma: 2.0
+  beta: 0.5
+  eta: 0.3
+
+# Augmentation
+augmentation:
+  mosaic: true
+  mixup: true
+  random_flip: 0.5
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  perspective: 0.0
+  scale: 0.5
+
+# Device
+device: "0,1"
+workers: 8
+seed: 42
+
+# Output
+output_dir: runs/train/cbmamba_scb
+save_period: 10
